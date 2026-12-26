@@ -78,7 +78,7 @@ nav .cava { background: #000; margin: 0; box-shadow: none; }
 .grid > * { animation: rise 0.3s steps(5) backwards; }
 .grid > :nth-child(2) { animation-delay: 0.06s; } .grid > :nth-child(3) { animation-delay: 0.12s; } .grid > :nth-child(4) { animation-delay: 0.18s; }
 .grid > :nth-child(5) { animation-delay: 0.24s; } .grid > :nth-child(n + 6) { animation-delay: 0.3s; }
-@keyframes rise { from { opacity: 0; translate: 0 18px; } }
+@keyframes rise { from { translate: 0 18px; } }
 .card { display: flex; flex-direction: column; align-items: flex-start; gap: 2px; padding: 10px 12px; text-align: left; }
 button.card { margin: 0; box-shadow: 5px 5px 0 #000; border: 3px solid #000; }
 .card.active, button.card:hover, button.card:focus-visible { background: #000 url("./assets/splat.png") no-repeat right -4px top -4px / 48px 48px; color: #fff; }

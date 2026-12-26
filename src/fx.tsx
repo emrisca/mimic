@@ -28,7 +28,9 @@ export function Scramble({ text }: { text: string }) {
       setShown([...text].map((c, i) => (c === " " || i < done * text.length ? c : noise[Math.floor(Math.random() * noise.length)])).join(""));
       if (done < 1) frame = requestAnimationFrame(tick);
     });
-    return () => cancelAnimationFrame(frame);
+    // A hidden or paused page stops giving frames; the real words must still land.
+    const settle = setTimeout(() => setShown(text), 700);
+    return () => { cancelAnimationFrame(frame); clearTimeout(settle); };
   }, [text]);
   return <><span className="sr">{text}</span><span aria-hidden="true">{shown}</span></>;
 }

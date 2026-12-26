@@ -167,3 +167,15 @@ test("the status window says what is in use", async () => {
   const status = await screen.findByRole("region", { name: "Status" });
   for (const text of ["mic Mic", "out CABLE Input", "voice Normal", "changer off"]) expect(status.textContent).toContain(text);
 });
+
+test("a heading still reads properly when animation frames are paused", async () => {
+  vi.stubGlobal("matchMedia", () => ({ matches: false }));
+  let ran = false; // one frame plays, then the page is paused
+  vi.stubGlobal("requestAnimationFrame", (frame: (now: number) => void) => { if (!ran) { ran = true; setTimeout(() => frame(performance.now())); } return 1; });
+  try {
+    render(<App />);
+    const heading = await screen.findByRole("heading", { level: 2 });
+    await act(() => new Promise((done) => setTimeout(done, 800)));
+    expect(heading.querySelector("[aria-hidden]")!.textContent).toBe("Voice");
+  } finally { vi.unstubAllGlobals(); }
+});
